@@ -1,0 +1,6 @@
+@ODC_HostAddress = http://localhost:5032
+
+GET {{ODC_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

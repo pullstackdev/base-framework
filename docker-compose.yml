@@ -1,0 +1,41 @@
+version: '3.8'
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8081:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
+      - ConnectionStrings__DefaultConnection=Host=postgres;Database=EKG_AI;Username=postgres;Password=EKG_AI***Password!
+    depends_on:
+      - postgres
+    networks:
+      - app-network
+    restart: always
+    volumes:
+      - data-protection-keys:/root/.aspnet/DataProtection-Keys
+
+  postgres:
+    image: postgres:17
+    environment:
+      - POSTGRES_DB=EKG_AI
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=EKG_AI***Password!
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    networks:
+      - app-network
+    restart: always
+
+networks:
+  app-network:
+    driver: bridge
+
+volumes:
+  postgres-data:
+  data-protection-keys: 
